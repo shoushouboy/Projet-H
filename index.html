@@ -144,7 +144,7 @@
     .log-entry { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
     .log-entry:last-child { border-bottom: none; }
 
-    /* Modals (Onboarding & Tutorial) */
+    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(5, 7, 11, 0.88);
       backdrop-filter: blur(8px); z-index: 100;
@@ -176,7 +176,7 @@
 <div id="onboardingModal" class="modal-backdrop">
   <div class="modal">
     <h2>Bienvenue dans PROJET H</h2>
-    <p>Crée ton profil de joueur pour entrer dans l'économie. Un impôt initial de <strong>5 %</strong> s'applique sur ton capital de départ.</p>
+    <p>Crée ton profil de joueur pour entrer dans l'économie. Un impôt initial de <strong>5 %</strong> s'applique sur ton capital de départ, et un <strong>bouclier débutant</strong> protège ton démarrage.</p>
     <div class="form-group">
       <label>Nom complet</label>
       <input type="text" id="regName" placeholder="Ex: Ashraf Ouro" />
@@ -255,9 +255,10 @@
       <div>
         <span class="badge" id="socialClassBadge">Rang : Pauvre</span>
         <span class="badge" id="bonusPointsBadge">Points Bonus : 0</span>
+        <span class="badge" id="shieldBadge">Bouclier : Actif</span>
       </div>
       <div style="font-size:0.78rem; color:var(--muted);">
-        Taxe de vente : <strong>5%</strong> • Banque GTA : <strong>8%</strong>
+        Taxe vente : <strong>5%</strong> • Banque GTA : <strong>8%</strong>
       </div>
     </div>
 
@@ -276,7 +277,7 @@
       </div>
       <div class="stat-box">
         <div class="stat-label">Code Défense</div>
-        <div class="stat-value" id="statCode">•• (Niv.1)</div>
+        <div class="stat-value" id="statCode">•• (2 ch.)</div>
       </div>
     </div>
   </div>
@@ -325,11 +326,11 @@
     <div class="card">
       <h2>🔥 La Forge & Gardien de l'Usine</h2>
       <p class="desc">
-        Transforme tes ressources à l'usine. Le <strong>Gardien de l'Usine</strong> sécurise tes biens dès qu'ils sont forgés.
+        Transforme tes ressources à l'usine. Le <strong>Gardien de l'Usine</strong> sécurise tes biens dès qu'ils sont forgés, et la forge est calibrée pour rester rentable.
       </p>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn-green" onclick="forgeAsset('or_to_diamant')">Forger : 10 Or → 1 Diamant</button>
         <button class="btn-green" onclick="forgeAsset('argent_to_or')">Forger : 5 Argent → 1 Or</button>
+        <button class="btn-green" onclick="forgeAsset('or_to_diamant')">Forger : 10 Or → 1 Diamant</button>
         <button class="btn-green" onclick="forgeAsset('diamant_to_petrole')">Forger : 3 Diamants → 1 Pétrole</button>
       </div>
     </div>
@@ -340,7 +341,7 @@
     <div class="card">
       <h2>⚔️ Piller un joueur rival</h2>
       <p class="desc">
-        Tente de pirater le code d'un rival pour voler ses biens. Limite max universelle : <strong>10 pillages / jour</strong>.
+        Tente de pirater le code d'un rival pour voler une part de ses biens. Limite max universelle : <strong>10 pillages / jour</strong>.
       </p>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
         <button class="btn-danger" onclick="raidPlayer()">Lancer un pillage</button>
@@ -375,12 +376,12 @@
     </div>
 
     <div class="card">
-      <h2>🎰 Loterie Universelle</h2>
+      <h2>🎰 Loterie Universelle (Mise max : 100 € eq.)</h2>
       <p class="desc">
-        Mise une somme d'argent liquide pour tenter un multiplicateur <strong>x10</strong> ou <strong>x20</strong> !
+        Mise une somme maîtrisée (max 100 € équivalent) pour tenter un multiplicateur <strong>x10</strong> ou <strong>x20</strong> !
       </p>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <input type="number" id="lotteryBet" value="50" min="10" style="max-width:140px;" />
+        <input type="number" id="lotteryBet" value="25" min="10" max="100" style="max-width:140px;" />
         <button class="btn-gold" onclick="playLottery()">Tenter le tirage</button>
       </div>
     </div>
@@ -395,13 +396,13 @@
       <div class="guide-block">
         <h3>1. Hiérarchie des Biens & Classes Sociales</h3>
         <p>Les biens sont classés par valeur croissante : <strong>Culture → Anti-matériel → Argent → Or → Diamant → Pétrole</strong>.</p>
-        <p>Plus ton patrimoine total augmente, plus ton rang social évolue : <strong>Pauvre → Moyenne → Riche → Classe Moyenne (CM) → Noble (CN)</strong>.</p>
+        <p>Plus ton patrimoine total augmente, plus ton rang social évolue : <strong>Pauvre → Modeste → Classe Moyenne → Riche → Noble</strong>.</p>
       </div>
 
       <div class="guide-block">
         <h3>2. Marchés, Banque GTA & Impôts</h3>
         <ul>
-          <li><strong>Marché Ordinaire :</strong> les prix montent et descendent selon la demande. Achète bas, revends haut !</li>
+          <li><strong>Marché Ordinaire :</strong> les prix montent et descendent selon l'offre et la demande. Achète bas, revends haut !</li>
           <li><strong>Marché Ouvert :</strong> prix plus stables pour démarrer sereinement.</li>
           <li><strong>Banque GTA & Taxes :</strong> vendre à la banque prélève une commission (8 %), et chaque vente classique comporte une taxe (5 %).</li>
         </ul>
@@ -418,10 +419,10 @@
       </div>
 
       <div class="guide-block">
-        <h3>5. Pillage, Sécurité "Ubisoft" & Comptes GTA</h3>
+        <h3>5. Pillage, Bouclier Débutant & Comptes GTA</h3>
         <ul>
-          <li>Protège tes biens avec un <strong>Code Secret</strong> (2 à 4 chiffres).</li>
-          <li>Tu peux piller jusqu'à <strong>10 fois par jour</strong> maximum (en débloquant des tentatives avec de l'Or).</li>
+          <li>Les nouveaux joueurs (patrimoine &lt; 1 200 €) bénéficient d'un <strong>Bouclier Débutant</strong>.</li>
+          <li>Protège tes biens avec un <strong>Code Secret</strong> (2 à 4 chiffres) et limite tes pillages à <strong>10 / jour</strong> max.</li>
           <li>Les <strong>Comptes Artificiels GTA</strong> coûtent 1 Or et renferment des trésors aléatoires, mais peuvent être bannis par l'anti-fraude.</li>
         </ul>
       </div>
@@ -447,14 +448,14 @@
     JPY: { symbol: '¥', rate: 163, decimals: 0 }
   };
 
-  // --- HIÉRARCHIE DES BIENS (Ordre croissant de valeur) ---
+  // --- HIÉRARCHIE DES BIENS (Ordre croissant de valeur, cohérente avec la forge) ---
   const ASSET_DEFS = [
     { id: 'culture', name: 'Culture', basePrice: 25, color: '#38bdf8' },
     { id: 'antimateriel', name: 'Anti-matériel', basePrice: 60, color: '#a855f7' },
     { id: 'argent', name: 'Argent', basePrice: 120, color: '#cbd5e1' },
     { id: 'or', name: 'Or', basePrice: 300, color: '#facc15' },
-    { id: 'diamant', name: 'Diamant', basePrice: 1200, color: '#22d3ee' },
-    { id: 'petrole', name: 'Pétrole', basePrice: 3000, color: '#f97316' }
+    { id: 'diamant', name: 'Diamant', basePrice: 3300, color: '#22d3ee' },
+    { id: 'petrole', name: 'Pétrole', basePrice: 10500, color: '#f97316' }
   ];
 
   // --- ÉTAT DU JEU ---
@@ -471,18 +472,21 @@
       antimateriel: { qty: 0, level: 1, marketPrice: 60 },
       argent: { qty: 0, level: 1, marketPrice: 120 },
       or: { qty: 1, level: 1, marketPrice: 300 },
-      diamant: { qty: 0, level: 1, marketPrice: 1200 },
-      petrole: { qty: 0, level: 1, marketPrice: 3000 }
+      diamant: { qty: 0, level: 1, marketPrice: 3300 },
+      petrole: { qty: 0, level: 1, marketPrice: 10500 }
     },
     logs: []
   };
 
   let activeMining = null;
 
-  // --- AUDIO : THÈME INSPIRÉ GTA IV + EFFETS ---
+  // --- AUDIO : LECTEUR MP3 GTA IV (gta4.mp3) + EFFETS SONORES ---
+  const gtaMusic = new Audio('gta4.mp3');
+  gtaMusic.loop = true;
+  gtaMusic.volume = 0.45;
+
   let audioCtx = null;
   let audioEnabled = false;
-  let bgInterval = null;
 
   function initAudio() {
     if (!audioCtx) {
@@ -491,7 +495,7 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
   }
 
-  function playTone(freq, duration = 0.2, type = 'sawtooth', vol = 0.06) {
+  function playTone(freq, duration = 0.15, type = 'sine', vol = 0.06) {
     if (!audioEnabled) return;
     initAudio();
     const osc = audioCtx.createOscillator();
@@ -506,29 +510,19 @@
     osc.stop(audioCtx.currentTime + duration);
   }
 
-  function startGta4ThemeLoop() {
-    // Motif sombre et grave inspiré du thème d'intro GTA IV (Soviet Connection vibe)
-    const notes = [110, 110, 130.81, 146.83, 130.81, 110, 98, 110];
-    let idx = 0;
-    if (bgInterval) clearInterval(bgInterval);
-    bgInterval = setInterval(() => {
-      if (!audioEnabled) return;
-      playTone(notes[idx % notes.length], 0.45, 'triangle', 0.045);
-      if (idx % 2 === 0) playTone(notes[idx % notes.length] / 2, 0.5, 'sine', 0.06);
-      idx++;
-    }, 520);
-  }
-
   function toggleAudio() {
     audioEnabled = !audioEnabled;
     const btn = document.getElementById('audioToggleBtn');
     if (audioEnabled) {
       initAudio();
-      startGta4ThemeLoop();
-      btn.textContent = '🔊 GTA IV ON';
-      playTone(440, 0.15, 'sine', 0.08);
+      gtaMusic.play().then(() => {
+        btn.textContent = '🔊 GTA IV ON';
+      }).catch(() => {
+        btn.textContent = '🔊 Effets ON';
+        log('Ajoute "gta4.mp3" à la racine du dépôt GitHub pour lancer le thème d’intro GTA IV.');
+      });
     } else {
-      if (bgInterval) clearInterval(bgInterval);
+      gtaMusic.pause();
       btn.textContent = '🔇 Son';
     }
   }
@@ -553,11 +547,11 @@
 
   // --- SAUVEGARDE & CHARGEMENT ---
   function saveState() {
-    localStorage.setItem('projet_h_v2', JSON.stringify(state));
+    localStorage.setItem('projet_h_v3', JSON.stringify(state));
   }
 
   function loadState() {
-    const saved = localStorage.getItem('projet_h_v2');
+    const saved = localStorage.getItem('projet_h_v3');
     if (saved) {
       try {
         state = { ...state, ...JSON.parse(saved) };
@@ -573,10 +567,10 @@
     const pseudo = document.getElementById('regPseudo').value.trim() || 'AgentH';
     const email = document.getElementById('regEmail').value.trim() || 'agent@projet-h.app';
     const currency = document.getElementById('regCurrency').value;
-    const rawCap = Math.max(100, Number(document.getElementById('regCapital').value) || 500);
+    const rawCap = Math.max(100, Math.min(10000, Number(document.getElementById('regCapital').value) || 500));
     const pin = document.getElementById('regPin').value.trim() || '42';
 
-    const tax = rawCap * 0.05; // Impôt de 5 % au lancement
+    const tax = rawCap * 0.05;
     state.profile = { name, pseudo, email };
     state.currency = currency;
     state.cash = rawCap - tax;
@@ -598,11 +592,11 @@
     },
     {
       title: '2. Acheter, Revendre & Level Up',
-      text: 'Dans "Marché & Biens", achète des actifs (Culture, Or, Diamant, Pétrole...) et améliore-les (Level Up) pour gagner des Points Bonus et multiplier tes revenus.'
+      text: 'Dans "Marché & Biens", achète des actifs (Culture, Argent, Or, Diamant, Pétrole...) et améliore-les (Level Up) pour gagner des Points Bonus et multiplier tes revenus.'
     },
     {
       title: '3. Mines & Forge sécurisée',
-      text: 'Dans "Mines & Forge", multiplie ton Or ou ton Diamant, puis transforme-les à l’usine où le Gardien protège tes ressources.'
+      text: 'Dans "Mines & Forge", multiplie ton Or ou ton Diamant, puis transforme-les à l’usine où le Gardien protège tes ressources avec des taux rentables.'
     },
     {
       title: '4. Sécurité, Pillages & Comptes GTA',
@@ -639,27 +633,27 @@
     document.getElementById('tutorialModal').classList.add('hidden');
   }
 
-  // --- LOGIQUE ÉCONOMIQUE ---
+  // --- LOGIQUE ÉCONOMIQUE ÉQUILIBRÉE ---
   function getNetWorth() {
     let total = state.cash;
     for (const def of ASSET_DEFS) {
       const a = state.assets[def.id];
-      total += a.qty * a.marketPrice * (1 + (a.level - 1) * 0.25);
+      total += a.qty * a.marketPrice * (1 + (a.level - 1) * 0.2);
     }
     return total;
   }
 
   function getSocialClass(netWorth) {
-    if (netWorth >= 15000) return { label: 'Noble (CN)', mult: 2.0 };
-    if (netWorth >= 6000) return { label: 'Classe Moyenne (CM)', mult: 1.6 };
-    if (netWorth >= 2500) return { label: 'Riche', mult: 1.35 };
-    if (netWorth >= 900) return { label: 'Moyenne', mult: 1.15 };
+    if (netWorth >= 25000) return { label: 'Noble', mult: 1.8 };
+    if (netWorth >= 10000) return { label: 'Riche', mult: 1.5 };
+    if (netWorth >= 4000) return { label: 'Classe Moyenne', mult: 1.25 };
+    if (netWorth >= 1200) return { label: 'Modeste', mult: 1.1 };
     return { label: 'Pauvre', mult: 1.0 };
   }
 
   function fluctuateMarket() {
     for (const def of ASSET_DEFS) {
-      const variation = 0.85 + Math.random() * 0.35; // -15% à +20%
+      const variation = 0.88 + Math.random() * 0.28; // -12% à +16%
       state.assets[def.id].marketPrice = Math.max(5, Math.round(def.basePrice * variation));
     }
     playTone(330, 0.12, 'triangle', 0.06);
@@ -677,8 +671,7 @@
     }
     state.cash -= a.marketPrice;
     a.qty += 1;
-    // Légère hausse due à la demande
-    a.marketPrice = Math.round(a.marketPrice * 1.03);
+    a.marketPrice = Math.round(a.marketPrice * 1.02);
     playTone(580, 0.12, 'sine', 0.07);
     log(`Achat : +1 ${def.name} pour ${formatMoney(a.marketPrice)}.`);
     saveState();
@@ -691,7 +684,7 @@
     if (a.qty <= 0) return log(`Tu ne possèdes aucun bien "${def.name}".`);
     const taxRate = viaBank ? 0.08 : 0.05;
     const rank = getSocialClass(getNetWorth());
-    const gross = a.marketPrice * (1 + (a.level - 1) * 0.2) * rank.mult;
+    const gross = a.marketPrice * (1 + (a.level - 1) * 0.15) * rank.mult;
     const net = gross * (1 - taxRate);
 
     a.qty -= 1;
@@ -706,7 +699,7 @@
     const a = state.assets[id];
     const def = ASSET_DEFS.find(x => x.id === id);
     if (a.qty <= 0) return log(`Possède au moins 1 ${def.name} avant de l'améliorer.`);
-    const cost = Math.round(def.basePrice * 0.8 * a.level);
+    const cost = Math.round(def.basePrice * 0.65 * a.level);
     if (state.cash < cost) {
       playTone(150, 0.2, 'sawtooth', 0.07);
       return log(`Il faut ${formatMoney(cost)} pour améliorer ${def.name} au niveau ${a.level + 1}.`);
@@ -737,8 +730,7 @@
       if (!activeMining) return clearInterval(timer);
       activeMining.remaining -= 1;
 
-      // Petit risque de vol pendant l'attente (8%)
-      if (Math.random() < 0.04 && activeMining.remaining > 2) {
+      if (Math.random() < 0.035 && activeMining.remaining > 2) {
         clearInterval(timer);
         const lost = activeMining.type;
         activeMining = null;
@@ -754,7 +746,7 @@
         clearInterval(timer);
         const minedType = activeMining.type;
         activeMining = null;
-        state.assets[minedType].qty += 2; // Mise + gain
+        state.assets[minedType].qty += 2;
         document.getElementById('miningStatus').textContent = `✅ Extraction terminée ! +2 ${minedType.toUpperCase()} sécurisés à l'usine.`;
         playTone(780, 0.25, 'triangle', 0.08);
         log(`Minage réussi : +2 ${minedType.toUpperCase()} récupérés et protégés par le Gardien.`);
@@ -767,21 +759,21 @@
   }
 
   function forgeAsset(recipe) {
-    if (recipe === 'or_to_diamant') {
-      if (state.assets.or.qty < 10) return log('Il faut 10 Or pour forger 1 Diamant.');
-      state.assets.or.qty -= 10;
-      state.assets.diamant.qty += 1;
-      log('Forge : 10 Or transformés en 1 Diamant (sécurisé par le Gardien).');
-    } else if (recipe === 'argent_to_or') {
+    if (recipe === 'argent_to_or') {
       if (state.assets.argent.qty < 5) return log('Il faut 5 Argent pour forger 1 Or.');
       state.assets.argent.qty -= 5;
       state.assets.or.qty += 1;
-      log('Forge : 5 Argent transformés en 1 Or.');
+      log('Forge : 5 Argent forgés en 1 Or (sécurisé par le Gardien).');
+    } else if (recipe === 'or_to_diamant') {
+      if (state.assets.or.qty < 10) return log('Il faut 10 Or pour forger 1 Diamant.');
+      state.assets.or.qty -= 10;
+      state.assets.diamant.qty += 1;
+      log('Forge : 10 Or forgés en 1 Diamant (sécurisé par le Gardien).');
     } else if (recipe === 'diamant_to_petrole') {
       if (state.assets.diamant.qty < 3) return log('Il faut 3 Diamants pour forger 1 Pétrole.');
       state.assets.diamant.qty -= 3;
       state.assets.petrole.qty += 1;
-      log('Forge : 3 Diamants transformés en 1 Pétrole.');
+      log('Forge : 3 Diamants forgés en 1 Pétrole (sécurisé par le Gardien).');
     }
     playTone(650, 0.2, 'sine', 0.08);
     saveState();
@@ -834,20 +826,21 @@
     state.assets.or.qty -= 1;
     const roll = Math.random();
     let rewardText = 'Compte vide';
-    if (roll > 0.85) {
-      state.assets.diamant.qty += 1;
-      rewardText = '1 Diamant caché';
-    } else if (roll > 0.55) {
+    let status = 'Actif';
+    if (roll > 0.90) {
       state.assets.or.qty += 2;
       rewardText = '2 Lingots d’Or';
-    } else if (roll > 0.30) {
-      state.cash += 250;
-      rewardText = formatMoney(250);
+    } else if (roll > 0.65) {
+      state.cash += 350;
+      rewardText = formatMoney(350);
+    } else if (roll < 0.12) {
+      status = 'Banni anti-fraude';
+      rewardText = 'Compte banni avant retrait';
     }
     const id = 'GTA-' + Math.floor(1000 + Math.random() * 9000);
-    state.gtaAccounts.push({ id, rewardText, status: 'Actif' });
-    playTone(610, 0.2, 'triangle', 0.08);
-    log(`Compte artificiel ${id} acquis : contenu découvert → ${rewardText}.`);
+    state.gtaAccounts.push({ id, rewardText, status });
+    playTone(status === 'Actif' ? 610 : 150, 0.2, status === 'Actif' ? 'triangle' : 'sawtooth', 0.08);
+    log(`Compte artificiel ${id} (${status}) : ${rewardText}.`);
     saveState();
     renderAll();
   }
@@ -855,7 +848,7 @@
   function inheritGtaAccount() {
     if (state.gtaAccounts.length === 0) return log('Aucun compte artificiel à léguer ou transférer.');
     const acc = state.gtaAccounts.pop();
-    const bonus = 180;
+    const bonus = 150;
     state.cash += bonus;
     log(`Transfert confidentiel du compte ${acc.id} effectué (+${formatMoney(bonus)}).`);
     saveState();
@@ -863,16 +856,17 @@
   }
 
   function playLottery() {
-    const bet = Math.max(10, Number(document.getElementById('lotteryBet').value) || 50);
+    const rawBet = Number(document.getElementById('lotteryBet').value) || 25;
+    const bet = Math.max(10, Math.min(100, rawBet));
     if (state.cash < bet) return log('Argent liquide insuffisant pour cette mise.');
     state.cash -= bet;
     const r = Math.random();
-    if (r > 0.92) {
+    if (r > 0.98) {
       const win = bet * 20;
       state.cash += win;
       playTone(880, 0.35, 'sine', 0.09);
       log(`JACKPOT LOTERIE x20 ! Tu remportes ${formatMoney(win)} !`);
-    } else if (r > 0.75) {
+    } else if (r > 0.85) {
       const win = bet * 10;
       state.cash += win;
       playTone(740, 0.25, 'sine', 0.08);
@@ -908,22 +902,23 @@
   function renderAll() {
     const netWorth = getNetWorth();
     const rank = getSocialClass(netWorth);
+    const hasShield = netWorth < 1200;
 
     document.getElementById('currencySelect').value = state.currency;
     document.getElementById('playerHeaderTag').textContent = `${state.profile ? state.profile.pseudo : 'Invité'} • ${rank.label}`;
     document.getElementById('socialClassBadge').textContent = `Rang : ${rank.label} (x${rank.mult})`;
     document.getElementById('bonusPointsBadge').textContent = `Points Bonus : ${state.bonusPoints}`;
+    document.getElementById('shieldBadge').textContent = hasShield ? 'Bouclier Débutant : Actif' : 'Bouclier : Désactivé';
 
     document.getElementById('statCash').textContent = formatMoney(state.cash);
     document.getElementById('statNetWorth').textContent = formatMoney(netWorth);
     document.getElementById('statRaids').textContent = `${state.raidsLeft} / 10`;
     document.getElementById('statCode').textContent = `${'•'.repeat(state.pin.length)} (${state.pin.length} ch.)`;
 
-    // Rendu des biens
     const container = document.getElementById('assetsContainer');
     container.innerHTML = ASSET_DEFS.map(def => {
       const a = state.assets[def.id];
-      const upCost = Math.round(def.basePrice * 0.8 * a.level);
+      const upCost = Math.round(def.basePrice * 0.65 * a.level);
       return `
         <div class="asset-item">
           <div class="asset-top">
@@ -944,19 +939,18 @@
       `;
     }).join('');
 
-    // Comptes GTA
     const gtaDiv = document.getElementById('gtaAccountsList');
     if (state.gtaAccounts.length === 0) {
       gtaDiv.textContent = 'Aucun compte artificiel détenu.';
     } else {
-      gtaDiv.innerHTML = state.gtaAccounts.map(acc => `• <strong>${acc.id}</strong> — ${acc.rewardText} (${acc.status})`).join('<br/>');
+      gtaDiv.innerHTML = state.gtaAccounts.map(acc => `• <strong>${acc.id}</strong> — ${acc.rewardText} (<em>${acc.status}</em>)`).join('<br/>');
     }
 
     renderLogs();
   }
 
   function resetGame() {
-    localStorage.removeItem('projet_h_v2');
+    localStorage.removeItem('projet_h_v3');
     location.reload();
   }
 
