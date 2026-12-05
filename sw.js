@@ -1,4 +1,4 @@
-const CACHE_NAME = "projet-h-v3";
+const CACHE_NAME = "projet-h-v4";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
